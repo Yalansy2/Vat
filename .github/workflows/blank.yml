@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>حساب الضريبة المضافة</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    label {
+      font-weight: bold;
+      color: green;
+      display: block;
+      margin-top: 15px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      font-size: 16px;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      background: #f9f9f9;
+    }
+
+    .result-label {
+      color: green;
+      font-weight: bold;
+    }
+
+    .value {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 style="text-align:center; color:green;">حساب الضريبة المضافة</h2>
+
+  <label for="totalAmount">المبلغ شامل الضريبة</label>
+  <input type="number" id="totalAmount" placeholder="أدخل المبلغ" oninput="calculateTax()">
+
+  <label for="taxRate">نسبة الضريبة</label>
+  <select id="taxRate" onchange="calculateTax()">
+    <option value="15">15%</option>
+    <option value="5">5%</option>
+  </select>
+
+  <div class="result">
+    <div class="value">
+      <span class="result-label">السعر قبل الضريبة:</span>
+      <span id="netAmount">0.00</span>
+    </div>
+    <div class="value">
+      <span class="result-label">مبلغ الضريبة:</span>
+      <span id="taxAmount">0.00</span>
+    </div>
+  </div>
+
+  <script>
+    function calculateTax() {
+      const total = parseFloat(document.getElementById("totalAmount").value);
+      const taxRate = parseFloat(document.getElementById("taxRate").value);
+
+      if (isNaN(total) || total <= 0) {
+        document.getElementById("netAmount").textContent = "0.00";
+        document.getElementById("taxAmount").textContent = "0.00";
+        return;
+      }
+
+      const net = total / (1 + taxRate / 100);
+      const tax = total - net;
+
+      document.getElementById("netAmount").textContent = net.toFixed(2);
+      document.getElementById("taxAmount").textContent = tax.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>
